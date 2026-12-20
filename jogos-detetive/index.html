@@ -1,1 +1,224 @@
 
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jogos de Mistério | A Biblioteca da Professora</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Georgia, serif;
+    background: #f5f0e5;
+    color: #263b38;
+}
+
+header {
+    background: #263b38;
+    color: #f8f1df;
+    text-align: center;
+    padding: 65px 20px 55px;
+}
+
+header .eyebrow {
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    font-size: 12px;
+    color: #d7bd83;
+}
+
+h1 {
+    font-size: clamp(32px, 5vw, 52px);
+    margin: 18px 0;
+    font-weight: normal;
+}
+
+header p {
+    font-size: 17px;
+    color: #e5dfd0;
+    max-width: 600px;
+    margin: auto;
+    line-height: 1.7;
+}
+
+main {
+    max-width: 1050px;
+    margin: 55px auto;
+    padding: 0 25px;
+}
+
+.intro {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.intro h2 {
+    font-size: 28px;
+    font-weight: normal;
+}
+
+.intro p {
+    color: #68716a;
+    line-height: 1.6;
+}
+
+.games {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+}
+
+.game {
+    background: #fffdf8;
+    border: 1px solid #e1d8c6;
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.game:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 30px rgba(38,59,56,0.12);
+}
+
+.game-image {
+    min-height: 190px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 76px;
+}
+
+.school {
+    background: #dce5dc;
+}
+
+.house {
+    background: #e9dfcf;
+}
+
+.game-content {
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.level {
+    color: #9a7941;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.game h3 {
+    font-size: 23px;
+    font-weight: normal;
+    margin: 14px 0;
+    line-height: 1.3;
+}
+
+.game p {
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.7;
+    color: #68716a;
+    flex: 1;
+}
+
+.play {
+    display: block;
+    text-decoration: none;
+    text-align: center;
+    background: #526d5b;
+    color: white;
+    padding: 14px;
+    border-radius: 6px;
+    margin-top: 20px;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    transition: background 0.2s;
+}
+
+.play:hover {
+    background: #344d40;
+}
+
+footer {
+    text-align: center;
+    padding: 30px 15px;
+    color: #7d8277;
+    font-size: 13px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="eyebrow">A Biblioteca da Professora</div>
+    <h1>Jogos de Mistério</h1>
+    <p>
+        Há segredos por descobrir, pistas escondidas e enigmas por resolver.
+        Escolhe a tua investigação e põe à prova os teus conhecimentos de português!
+    </p>
+</header>
+
+<main>
+    <section class="intro">
+        <h2>Por onde queres começar?</h2>
+        <p>Escolhe um mistério para começar a tua aventura.</p>
+    </section>
+
+    <section class="games">
+
+        <article class="game">
+            <div class="game-image school">🏫</div>
+            <div class="game-content">
+                <span class="level">Português · B1</span>
+                <h3>O Mistério do Colégio das Palmeiras</h3>
+                <p>
+                    Desapareceu uma caixa muito especial no colégio.
+                    Explora os espaços, conversa com as personagens,
+                    encontra pistas e resolve os desafios linguísticos
+                    para descobrir o que aconteceu.
+                </p>
+                <a class="play" href="./colegio_palmeiras_misterio/">
+                    Começar investigação →
+                </a>
+            </div>
+        </article>
+
+        <article class="game">
+            <div class="game-image house">🏚️</div>
+            <div class="game-content">
+                <span class="level">Português · A1–A2</span>
+                <h3>O Segredo do Solar das Cinco Janelas</h3>
+                <p>
+                    Uma casa antiga esconde muitos segredos.
+                    Observa os detalhes, explora as divisões e segue
+                    as pistas para desvendar o mistério do solar.
+                </p>
+                <a class="play" href="./solar_das_cinco_janelas/">
+                    Começar investigação →
+                </a>
+            </div>
+        </article>
+
+    </section>
+</main>
+
+<footer>
+    A Biblioteca da Professora · Aprende português a descobrir mistérios.
+</footer>
+
+</body>
+</html>
+
