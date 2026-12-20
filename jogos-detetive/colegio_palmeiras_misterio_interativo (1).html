@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>O Mistério do Colégio das Palmeiras</title>
+<style>
+:root{--ink:#172b35;--deep:#132630;--cream:#f6f0e5;--paper:#fffaf1;--gold:#e4bd70;--muted:#718087;--green:#597b6b;--red:#a9574b}
+*{box-sizing:border-box}body{margin:0;background:#101e26;color:var(--ink);font-family:Georgia,"Times New Roman",serif}
+button{font:inherit;cursor:pointer}button:focus-visible{outline:3px solid #e8c77d;outline-offset:3px}
+#game{max-width:1180px;margin:0 auto;min-height:100vh;background:#172832;display:flex;flex-direction:column;box-shadow:0 0 70px #0008}
+header{height:66px;padding:12px 22px;display:flex;align-items:center;justify-content:space-between;color:#f8f2e7;background:#13242d;border-bottom:1px solid #ffffff18;gap:12px}
+.brand{font:700 11px Arial,sans-serif;letter-spacing:2px;color:#e4bd70;text-transform:uppercase}.chapter{font:12px Arial,sans-serif;color:#c1cbd0}
+.head-actions{display:flex;gap:8px}.head-actions button{border:1px solid #ffffff30;color:#f6f0e5;background:#ffffff0b;border-radius:20px;padding:8px 12px;font:12px Arial,sans-serif}
+#stage{position:relative;min-height:670px;flex:1;overflow:hidden;background:#d8d1c2}
+.scene-bg{position:absolute;inset:0;overflow:hidden;background:linear-gradient(180deg,#9db5b8 0%,#d9d3be 58%,#7f927b 58%,#526e60 100%)}
+.scene-bg:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#0d202b9c,transparent 35%,#142a361a);pointer-events:none}
+.scene-bg .sun{position:absolute;width:130px;height:130px;border-radius:50%;background:#f4dca3;right:13%;top:9%;filter:blur(1px);opacity:.8}
+.scene-bg .building{position:absolute;left:8%;right:8%;bottom:21%;height:48%;background:#d7c6a5;border:7px solid #b19d7e;box-shadow:inset 0 0 0 4px #efe4cf;clip-path:polygon(0 13%,50% 0,100% 13%,100% 100%,0 100%)}
+.scene-bg .windows{position:absolute;left:17%;right:17%;bottom:33%;height:21%;display:flex;justify-content:space-around}
+.scene-bg .window{width:12%;border:5px solid #f0dfbd;background:linear-gradient(90deg,#526b72 48%,#c4b18c 49%,#c4b18c 53%,#526b72 54%);border-radius:50% 50% 0 0}
+.scene-bg .door{position:absolute;left:44%;bottom:21%;height:29%;width:12%;background:#485e5c;border:7px solid #b29b76;border-radius:55% 55% 0 0}
+.scene-bg .path{position:absolute;bottom:0;left:36%;width:28%;height:24%;background:#c9b99b;clip-path:polygon(34% 0,66% 0,100% 100%,0 100%)}
+.scene-bg .tree{position:absolute;bottom:20%;width:12%;height:32%;background:#58483a;border-radius:40% 40% 5% 5%}
+.scene-bg .tree:before{content:"";position:absolute;width:190%;height:80%;left:-45%;top:-30%;border-radius:50%;background:#49685b;box-shadow:25px 20px 0 #56735e,-25px 28px 0 #3f6255}
+.scene-bg.corridor{background:linear-gradient(90deg,#7b7366,#d4c6a9 48%,#7c7163)}
+.corridor .wall{position:absolute;inset:0 0 19%;background:repeating-linear-gradient(90deg,#d9c9aa 0 19%,#b5a589 19.3% 20%,#e6d9c0 20.3% 39.5%,#a58e72 40%);clip-path:polygon(0 0,100% 0,80% 100%,20% 100%)}
+.corridor .floor{position:absolute;bottom:0;height:30%;width:100%;background:repeating-linear-gradient(90deg,#71665b 0 2px,transparent 2px 90px),linear-gradient(#b8a78d,#665e54);clip-path:polygon(20% 0,80% 0,100% 100%,0 100%)}
+.corridor .doorway{position:absolute;top:15%;height:55%;width:18%;background:#3d4c4a;border:10px solid #b8a27e;border-bottom:0}
+.corridor .doorway.one{left:16%}.corridor .doorway.two{right:16%}
+.library{background:linear-gradient(90deg,#443b35,#8e755b 48%,#463c36)}
+.library .shelf{position:absolute;top:9%;height:59%;width:24%;background:repeating-linear-gradient(0deg,#5b4130 0 7px,#b08a5b 8px 15px,#46362c 16px 21px);border:9px solid #3b2b24;box-shadow:inset 0 0 0 3px #c39b65}
+.library .shelf.left{left:5%}.library .shelf.right{right:5%}
+.library .desk{position:absolute;bottom:25%;left:29%;width:42%;height:14%;background:#68472f;border:8px solid #a77a4b;transform:perspective(200px) rotateX(-4deg);box-shadow:0 25px 0 #352a23}
+.library .lamp{position:absolute;left:47%;bottom:39%;font-size:65px;filter:drop-shadow(0 0 18px #f4c96b)}
+.office{background:linear-gradient(130deg,#a8b7ae,#e5d7bd 65%,#8d9d8d)}
+.office .board{position:absolute;left:9%;top:10%;width:52%;height:37%;background:#31534b;border:12px solid #a47d4d;box-shadow:0 10px 20px #0003}
+.office .board:after{content:"COLÉGIO DAS PALMEIRAS";color:#eee4c9;font:20px Georgia;position:absolute;top:35%;left:8%;letter-spacing:2px}
+.office .desk{position:absolute;right:7%;bottom:23%;width:37%;height:16%;background:#79583d;border:8px solid #b18b5c}
+.office .plant{position:absolute;right:10%;bottom:38%;font-size:58px}
+.courtyard{background:linear-gradient(#a6c1bd 0 56%,#6f8a69 56% 100%)}
+.courtyard .tree{bottom:20%;height:50%;width:13%}.courtyard .tree.a{left:12%}.courtyard .tree.b{right:10%;transform:scale(.8)}
+.courtyard .bench{position:absolute;left:38%;bottom:24%;width:26%;height:7%;background:#79573c;box-shadow:0 12px 0 #49392c}
+.secret{background:linear-gradient(135deg,#263d43,#687a6d 55%,#c0a77b)}
+.secret .door-secret{position:absolute;left:36%;bottom:8%;width:28%;height:78%;border:12px solid #8e704c;background:linear-gradient(90deg,#4c3930,#75553b,#49382f);border-radius:48% 48% 0 0;box-shadow:inset 0 0 0 5px #c2a16b}
+.secret .light{position:absolute;left:41%;top:10%;width:18%;height:25%;border-radius:50%;background:#f3d48b;filter:blur(40px)}
+.hotspot{position:absolute;z-index:3;transform:translate(-50%,-50%);border:0;background:transparent;color:#fff;text-align:center;min-width:80px;padding:5px;animation:bob 2.4s ease-in-out infinite}
+.hotspot .bubble{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;margin:auto;background:#172a35dc;border:2px solid #f3d18c;box-shadow:0 0 0 7px #f3d18c30;font:23px Arial,sans-serif;transition:.2s}
+.hotspot:hover .bubble{transform:scale(1.13);background:#d6b36f;color:#172a35}
+.hotspot span:last-child{display:block;margin-top:10px;padding:5px 8px;background:#172a35d9;border-radius:5px;font:11px Arial,sans-serif;letter-spacing:.3px;white-space:nowrap}
+@keyframes bob{50%{translate:0 -5px}}
+.scene-title{position:absolute;z-index:2;left:24px;top:22px;color:white;text-shadow:0 2px 10px #0009}
+.scene-title small{font:700 10px Arial,sans-serif;letter-spacing:2px;color:#f0d39a;text-transform:uppercase}
+.scene-title h2{font-size:clamp(23px,3vw,34px);font-weight:normal;margin:6px 0}
+.bottom-ui{position:absolute;z-index:5;left:0;right:0;bottom:0;padding:16px clamp(14px,3vw,28px) 20px;background:linear-gradient(0deg,#101f28 0%,#142630f5 88%,#14263000);color:#fff}
+.dialogue-card{display:flex;gap:15px;align-items:flex-end;max-width:930px;margin:0 auto}
+.portrait{width:86px;height:100px;flex:0 0 86px;border:3px solid #d5b674;border-radius:48% 48% 12px 12px;background:linear-gradient(#d7e1d7,#9eafa3);display:grid;place-items:center;font-size:52px;box-shadow:0 7px 20px #0004}
+.speech{flex:1;background:#fff9ed;color:#26353b;border-radius:14px 14px 14px 3px;padding:16px 19px;min-height:115px;box-shadow:0 8px 25px #0003;position:relative}
+.speaker{font:700 11px Arial,sans-serif;letter-spacing:1.4px;color:#95713d;text-transform:uppercase;margin-bottom:8px}
+.speech p{font-size:clamp(15px,1.8vw,18px);line-height:1.48;margin:0}
+.speech .continue{display:block;margin:12px 0 0 auto;background:#233a43;color:#fff;border:0;border-radius:7px;padding:9px 14px;font:12px Arial,sans-serif}
+.speech .continue:hover{background:#42645e}
+#interaction{max-width:930px;margin:12px auto 0;padding-left:101px}
+.choice-row{display:flex;gap:8px;flex-wrap:wrap}
+.choice{background:#fff8e9;color:#23343a;border:1px solid #d7bd86;border-radius:8px;padding:10px 13px;text-align:left;font:14px Georgia;flex:1 1 200px}
+.choice:hover{background:#e8d2a4}
+.choice:disabled{opacity:.5;cursor:default}
+.small-hint{font:11px Arial,sans-serif;color:#d4dfe0;margin:7px 0}
+#toast{position:absolute;z-index:8;top:18px;right:18px;background:#fff8e9;color:#21343b;padding:12px 16px;border-radius:9px;box-shadow:0 8px 24px #0004;font:13px Arial,sans-serif;max-width:260px;display:none}
+footer{padding:10px 20px;background:#13242d;color:#aab8bd;display:flex;justify-content:space-between;align-items:center;font:11px Arial,sans-serif}
+#modal{position:fixed;inset:0;background:#08151dcc;z-index:20;display:none;align-items:center;justify-content:center;padding:16px}
+#modal.open{display:flex}.modal-card{max-width:740px;width:100%;max-height:90vh;overflow:auto;background:#fff9ed;color:#24343b;border-radius:17px;padding:clamp(19px,4vw,30px);box-shadow:0 20px 80px #0008;animation:zoom .25s ease-out}
+@keyframes zoom{from{transform:scale(.78);opacity:0}to{transform:scale(1);opacity:1}}
+.modal-top{display:flex;justify-content:space-between;align-items:center}.modal-kicker{font:700 10px Arial,sans-serif;letter-spacing:2px;color:#997743;text-transform:uppercase}
+.x{border:0;background:#e9dfce;border-radius:50%;width:34px;height:34px;font-size:21px;color:#34434a}
+.modal-card h2{font-size:28px;font-weight:normal;margin:13px 0}.modal-card p,.modal-card li{font-size:16px;line-height:1.6}
+.teacher{display:flex;gap:15px;background:#eaf0e9;border-radius:12px;padding:15px;margin:15px 0}
+.teacher .face{font-size:50px;flex:0 0 60px}.teacher b{font:700 12px Arial,sans-serif;letter-spacing:1px;color:#597362}
+.grammar-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
+.grammar-col{background:#edf1eb;border-radius:9px;padding:10px;text-align:center;font:13px/1.8 Arial,sans-serif}
+.grammar-col strong{display:block;color:#567260;border-bottom:1px solid #cbd6cc;margin-bottom:5px}
+.rule{background:#f2e8d4;border-left:4px solid #c9a767;padding:12px 15px;margin:14px 0;font-size:15px;line-height:1.55}
+.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}
+.primary{border:0;border-radius:8px;background:#263f47;color:white;padding:11px 17px;font:13px Arial,sans-serif}
+.secondary{border:1px solid #cbb98e;border-radius:8px;background:transparent;color:#34454b;padding:10px 15px;font:13px Arial,sans-serif}
+.word{border:0;background:transparent;color:#8b6230;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;font:inherit;padding:0}
+.word:hover{color:#b14e38}
+.evidence-list{display:grid;gap:9px}.evidence{background:#f2ecdf;padding:11px 13px;border-radius:8px;font-size:14px;line-height:1.5}
+input,textarea{width:100%;padding:11px;border:1px solid #cfc4af;border-radius:8px;background:#fff;font:15px Arial,sans-serif;margin:8px 0}
+textarea{min-height:100px;resize:vertical}
+@media(max-width:650px){header{height:auto;flex-wrap:wrap}.chapter{display:none}#stage{min-height:720px}.scene-title{top:14px;left:15px}.scene-bg .building{left:2%;right:2%;height:38%;bottom:25%}.scene-bg .windows{bottom:36%}.scene-bg .door{bottom:25%;height:24%}.bottom-ui{padding:12px 12px 15px}.dialogue-card{gap:9px;align-items:flex-end}.portrait{width:58px;height:72px;flex-basis:58px;font-size:36px}.speech{padding:12px;min-height:100px}.speech p{font-size:15px}#interaction{padding-left:0}.grammar-grid{grid-template-columns:1fr}.grammar-col{text-align:left}.hotspot .bubble{width:40px;height:40px}.hotspot span:last-child{font-size:10px}}
+
+.quiz-kicker{font:700 10px Arial,sans-serif;letter-spacing:1.6px;color:#98713c;margin:8px 0 14px}
+#modalContent .choice-row{display:flex;flex-direction:column;gap:9px;margin:18px 0}
+#modalContent .choice{width:100%;text-align:left;padding:13px 15px}
+#quizFeedback{margin-top:14px}
+</style>
+</head>
+<body>
+<div id="game">
+<header><div><div class="brand">Arquivo de mistérios · Português europeu</div><div class="chapter" id="chapter">Caso n.º 01 — Colégio das Palmeiras</div></div><div class="head-actions"><button onclick="openNotebook()">📓 Caderno <span id="clueCount">0</span></button><button onclick="showHelp()">? Ajuda</button></div></header>
+<main id="stage">
+ <div id="background" class="scene-bg"><div class="sun"></div></div>
+ <div class="scene-title"><small id="location">Entrada principal</small><h2 id="locationTitle">O colégio</h2></div>
+ <div id="hotspots"></div><div id="toast"></div>
+ <section class="bottom-ui"><div class="dialogue-card"><div class="portrait" id="portrait">👩🏻‍🏫</div><div class="speech"><div class="speaker" id="speaker">Professora Helena</div><p id="line"></p><button class="continue" id="continue" onclick="advance()">Continuar →</button></div></div><div id="interaction"></div></section>
+</main>
+<footer><span>Uma história interativa para aprendentes de nível B1 inicial</span><span id="progressText">Prólogo</span></footer>
+</div>
+<div id="modal"><div class="modal-card"><div class="modal-top"><div class="modal-kicker" id="modalKicker">Arquivo de investigação</div><button class="x" onclick="closeModal()">×</button></div><div id="modalContent"></div></div></div>
+<script>
+const $=id=>document.getElementById(id);
+let scene='intro',lineIndex=0,clues=[],flags={},dialogue=[],activeSpeaker='Professora Helena',activeFace='👩🏻‍🏫',afterModal=null;
+const cast={
+ helena:['Professora Helena','👩🏻‍🏫'],marta:['Professora Marta','👩🏽‍🏫'],tiago:['Tiago','🧑🏻‍🎓'],func:['Sr. Álvaro','👨🏻‍🔧'],narrator:['Narrador','📖']
+};
+const locations={
+ intro:['Entrada do colégio','Uma segunda-feira estranha','exterior'],
+ hall:['Corredor principal','Uma marca no chão','corridor'],
+ staff:['Sala dos professores','Uma explicação importante','office'],
+ library:['Biblioteca','Um livro fora do lugar','library'],
+ yard:['Pátio da escola','Uma testemunha nervosa','courtyard'],
+ office:['Secretaria','O registo das chaves','office'],
+ reveal:['Sala de artes','O segredo da caixa','secret']
+};
+function setBG(type){
+ const bg=$('background');bg.className='scene-bg '+(type==='corridor'?'corridor':type==='library'?'library':type==='office'?'office':type==='courtyard'?'courtyard':type==='secret'?'secret':'');
+ let extra='';
+ if(type==='exterior')extra='<div class="sun"></div><div class="tree" style="left:3%"></div><div class="tree" style="right:4%;transform:scale(.8)"></div><div class="building"></div><div class="windows"><div class="window"></div><div class="window"></div><div class="window"></div><div class="window"></div><div class="window"></div></div><div class="door"></div><div class="path"></div>';
+ if(type==='corridor')extra='<div class="wall"></div><div class="doorway one"></div><div class="doorway two"></div><div class="floor"></div>';
+ if(type==='library')extra='<div class="shelf left"></div><div class="shelf right"></div><div class="desk"></div><div class="lamp">💡</div>';
+ if(type==='office')extra='<div class="board"></div><div class="desk"></div><div class="plant">🪴</div>';
+ if(type==='courtyard')extra='<div class="tree a"></div><div class="tree b"></div><div class="bench"></div>';
+ if(type==='secret')extra='<div class="light"></div><div class="door-secret"></div>';
+ bg.innerHTML=extra;
+}
+function render(){
+ const l=locations[scene];$('location').textContent=l[0];$('locationTitle').textContent=l[1];setBG(l[2]);
+ $('chapter').textContent='Caso n.º 01 — '+l[0];$('progressText').textContent=({intro:'Prólogo',hall:'Pista 1 de 4',staff:'Pausa gramatical',library:'Pista 2 de 4',yard:'Testemunho',office:'Pista 3 de 4',reveal:'Desfecho'})[scene];
+ const data=cast[activeSpeaker]||cast.helena;$('speaker').textContent=data[0];$('portrait').textContent=data[1];
+ $('hotspots').innerHTML='';$('interaction').innerHTML='';$('continue').style.display=dialogue.length?'block':'none';$('line').textContent=dialogue[lineIndex]||'';
+ $('clueCount').textContent=clues.length;
+ const spots={
+ intro:[['🚪','Entrar no colégio',50,62,'enter']],
+ hall:[['👣','Examinar as marcas',24,59,'footprints'],['📌','Ler o aviso',73,34,'notice'],['🚪','Ver a porta',52,52,'door']],
+ staff:[['📋','Ver a nota da professora',72,39,'grammarNote'],['👩🏽‍🏫','Falar com Marta',48,53,'talkMarta']],
+ library:[['📚','Examinar as estantes',18,44,'shelves'],['📖','Abrir o livro',53,58,'book'],['🪟','Ver a janela',82,38,'window']],
+ yard:[['🧑🏻‍🎓','Falar com Tiago',54,49,'tiago'],['🪑','Ver o banco',27,66,'bench']],
+ office:[['🗂️','Consultar o registo',53,48,'register'],['🔑','Perguntar pela chave',79,58,'key']],
+ reveal:[['📦','Abrir a caixa',51,58,'box'],['🖼️','Ver as fotografias',25,48,'photos']]
+ };
+ (spots[scene]||[]).forEach(s=>{if(flags[s[4]])return;let b=document.createElement('button');b.className='hotspot';b.style.left=s[2]+'%';b.style.top=s[3]+'%';b.innerHTML=`<span class="bubble">${s[0]}</span><span>${s[1]}</span>`;b.onclick=()=>hotspot(s[4]);$('hotspots').appendChild(b)});
+ if(scene==='intro')showChoices([['Quero ajudar!','introYes'],['O que estava dentro da caixa?','introBox']]);
+ if(scene==='yard'&&flags.tiagoMet)showChoices([['O que viste na sexta-feira?','askSeen'],['A que horas saíste?','askTime'],['Porque estás nervoso?','askNervous']]);
+ if(scene==='reveal'&&flags.boxOpened)showChoices([['Professora Marta, pode explicar?','askReveal']]);
+}
+function say(who,lines,choices){activeSpeaker=who;dialogue=Array.isArray(lines)?lines:[lines];lineIndex=0;render();if(choices)showChoices(choices)}
+function advance(){if(lineIndex<dialogue.length-1){lineIndex++;$('line').textContent=dialogue[lineIndex]}else{$('continue').style.display='none';if(scene==='intro')showChoices([['Quero ajudar!','introYes'],['O que estava dentro da caixa?','introBox']]);}}
+function showChoices(items){$('continue').style.display='none';$('interaction').innerHTML='<div class="small-hint">O que queres fazer?</div><div class="choice-row">'+items.map(x=>`<button class="choice" onclick="choose('${x[1]}')">${x[0]}</button>`).join('')+'</div>'}
+function choose(id){
+ $('interaction').innerHTML='';
+ const actions={
+ introYes:()=>{say('helena',['Obrigada! A caixa contém fotografias, cartas e recordações dos alunos. Vamos descobrir o que aconteceu.','Começa por observar o corredor. Talvez encontres alguma coisa importante.']);addClue('A caixa tinha fotografias, cartas e recordações dos alunos.');scene='hall';render();say('helena','A diretora acompanha-te até ao corredor. Há três coisas que podes investigar.');},
+ introBox:()=>{say('helena',['Fotografias antigas, cartas e pequenos objetos que os alunos ofereceram à escola.','A caixa é muito importante para a festa de sexta-feira. Espero que a encontremos!']);addClue('A caixa tinha fotografias, cartas e recordações dos alunos.');showChoices([['Vamos investigar.','introYes']])},
+ askSeen:()=>{say('tiago',['Na sexta-feira, fiquei na escola até às cinco. Vi a professora Marta perto da biblioteca.','Ela tinha uma chave na mão, mas não sei se entrou. Depois fui para casa.']);addClue('Tiago viu Marta perto da biblioteca na sexta-feira.');showChoices([['Porque não disseste isso antes?','askWhy'],['Obrigado, vou investigar.','goOffice']])},
+ askTime:()=>{say('tiago',['Saí às cinco, talvez cinco e cinco. Tinha treino de futebol.','Quando saí, a professora Marta ainda estava no corredor.']);addClue('Tiago saiu da escola por volta das cinco horas.');showChoices([['Obrigado.','goOffice']])},
+ askNervous:()=>{say('tiago',['Estou nervoso porque pensei que iam culpar-me. Ajudo na biblioteca e tenho uma cópia da chave.','Mas não levei a caixa! Espero que acredites em mim.']);addClue('Tiago tem uma cópia da chave da biblioteca, mas nega ter levado a caixa.');showChoices([['Vou verificar o registo das chaves.','goOffice']])},
+ askWhy:()=>{say('tiago',['Não queria meter ninguém em problemas. A professora Marta pediu-me que não falasse sobre a caixa.','Disse que era importante que esperássemos até sexta-feira.']);addClue('Marta pediu a Tiago que guardasse segredo até sexta-feira.');showChoices([['Vou falar com a professora Marta.','goOffice']])},
+ goOffice:()=>{scene='office';say('narrator','Decides consultar o registo das chaves na secretaria.');render()},
+ askReveal:()=>{say('marta',['Está bem. Vou contar-te tudo. Na sexta-feira, encontrei a caixa aberta e algumas fotografias estavam molhadas.','Levei a caixa para a sala de artes para a limpar e proteger. Não a roubei!','Escrevi a mensagem porque queria falar com a diretora antes de contar aos alunos. Queria preparar uma surpresa para a festa.']);addClue('Marta levou a caixa para a sala de artes para proteger as fotografias molhadas.');scene='reveal';render();showChoices([['Abrir a caixa e ver as fotografias.','openBox']])},
+ openBox:()=>{flags.boxOpened=true;render();say('narrator','Abres a caixa. As fotografias estão limpas e secas. Há também um envelope com uma mensagem para a festa.');showChoices([['Ler a mensagem.','readFinal']])},
+ readFinal:()=>{modal('A mensagem dentro da caixa','📜',`<p>«Queridos alunos,</p><p>Espero que gostem desta pequena exposição. É importante que nunca nos esqueçamos dos momentos que vivemos juntos. Talvez estas fotografias vos façam sorrir!</p><p>Com carinho,<br>Professora Marta»</p><div class="rule">Afinal, a caixa não foi roubada. A professora Marta guardou-a na sala de artes para proteger as fotografias e preparar uma surpresa.</div><button class="primary" onclick="closeModal();finish()">Terminar investigação →</button>`)}
+ };
+ (actions[id]||(()=>{}))();
+}
+function hotspot(id){
+ const content={
+ enter:()=>{say('helena',['Bom dia! Ainda bem que chegaste. A caixa das recordações desapareceu da biblioteca.','A escola esteve fechada durante o fim de semana. Ninguém sabe o que aconteceu.']);showChoices([['O que estava dentro da caixa?','introBox'],['Quero ajudar!','introYes']])},
+ footprints:()=>modal('As marcas de lama','👣',`<p>Observas duas marcas de sapatos perto da porta. A lama ainda está um pouco húmida.</p><p>As marcas parecem ser de sapatos de adulto. Não consegues identificar a pessoa.</p><div class="rule">Pista: alguém pode ter entrado na biblioteca depois de sair do exterior.</div><button class="primary" onclick="closeModal();mark('footprints','Observaste marcas de lama junto à biblioteca.')">Registar pista</button>`),
+ notice:()=>modal('O aviso da biblioteca','📌',`<p><b>AVISO AOS ALUNOS</b></p><p>«A biblioteca estará fechada durante o fim de semana. Por favor, entreguem a chave na secretaria até às 16h30 de sexta-feira.»</p><p>O aviso está assinado pela professora Helena.</p><button class="primary" onclick="closeModal();mark('notice','A biblioteca devia estar fechada durante o fim de semana.')">Registar pista</button>`),
+ door:()=>modal('A porta da biblioteca','🚪',`<p>A porta não está danificada. A fechadura parece estar em boas condições.</p><p>Talvez alguém tenha usado uma chave para entrar. A professora Marta está na sala dos professores. Talvez possa ajudar-te a compreender o que aconteceu.</p><button class="primary" onclick="closeModal();mark('door','A porta não foi forçada; alguém pode ter usado uma chave.');scene='staff';say('marta','Olá! Ouvi dizer que estás a investigar o desaparecimento da caixa.');render()">Ir para a sala dos professores →</button>`),
+ grammarNote:()=>lesson(),
+ talkMarta:()=>{say('marta',['Olá! Estás a investigar o desaparecimento da caixa?','A diretora pediu-me que te ajudasse. Mas antes, há uma estrutura numa das frases dela que pode ser útil para a investigação.']);lesson()},
+ shelves:()=>modal('As estantes','📚',`<p>Os livros estão arrumados, mas um deles está fora do lugar. Tem uma pequena etiqueta: «História da escola — arquivo».</p><button class="primary" onclick="closeModal();mark('shelves','Um livro sobre a história da escola está fora do lugar.')">Registar pista</button>`),
+ book:()=>{modal('Um papel escondido','📖',`<p>Dentro do livro encontras um papel dobrado:</p><div class="rule">«Não te preocupes com a caixa. Tenho de falar com a Helena antes de sexta-feira. É melhor que ninguém saiba ainda. — M.»</div><p>A letra «M» pode corresponder a Marta... ou a outra pessoa.</p><button class="primary" onclick="closeModal();mark('note','A mensagem está assinada com a letra M e pede segredo até sexta-feira.');scene='yard';say('narrator','Decides procurar testemunhas no pátio. Talvez alguém tenha visto a professora Marta.');render()">Guardar a mensagem e ir ao pátio →</button>`) },
+ window:()=>modal('A janela','🪟',`<p>A janela está fechada por dentro. Não há sinais de que alguém tenha entrado por aqui.</p><button class="primary" onclick="closeModal();mark('window','A janela estava fechada por dentro.')">Registar pista</button>`),
+ tiago:()=>{flags.tiagoMet=true;say('tiago',['Olá... A diretora disse que querias falar comigo.','Eu ajudo na biblioteca às sextas-feiras. Não sei onde está a caixa, mas vi uma coisa estranha.']);showChoices([['O que viste na sexta-feira?','askSeen'],['A que horas saíste?','askTime'],['Porque estás nervoso?','askNervous']])},
+ bench:()=>modal('O banco do pátio','🪑',`<p>Encontras um pequeno pedaço de papel no banco. Está escrito: «Sala de artes — sexta-feira».</p><button class="primary" onclick="closeModal();mark('artroom','Encontraste uma referência à sala de artes.')">Guardar pista</button>`),
+ register:()=>modal('O registo das chaves','🗂️',`<p>Abres o livro de registos. Há três entradas importantes:</p><div class="evidence-list"><div class="evidence"><b>16h30</b> — A chave da biblioteca foi entregue na secretaria.</div><div class="evidence"><b>17h10</b> — A professora Marta pediu a chave novamente.</div><div class="evidence"><b>17h25</b> — A chave foi devolvida.</div></div><p>O registo mostra que Marta teve acesso à biblioteca depois das aulas.</p><button class="primary" onclick="closeModal();mark('register','Marta pediu a chave às 17h10 e devolveu-a às 17h25.');scene='reveal';say('narrator','Tens informação suficiente para confrontar a professora Marta. Segues para a sala de artes.');render();showChoices([['Falar com a professora Marta.','askReveal']])">Guardar registo e ir à sala de artes →</button>`),
+ key:()=>{say('func',['Boa tarde! Sim, a professora Marta pediu a chave na sexta-feira.','Disse que precisava de ir buscar uns documentos à biblioteca. Não me pareceu estranho na altura.']);addClue('O funcionário confirma que Marta pediu a chave na sexta-feira.');showChoices([['Obrigado. Vou falar com Marta.','goOffice']])},
+ box:()=>{modal('A caixa das recordações','📦',`<p>A caixa está sobre uma mesa. Parece estar em bom estado. Há fotografias a secar junto à janela.</p><button class="primary" onclick="closeModal();flags.boxOpened=true;mark('box','Encontraste a caixa na sala de artes.');render()">Examinar a caixa</button>`)},
+ photos:()=>modal('As fotografias','🖼️',`<p>As fotografias mostram diferentes momentos da vida do colégio: visitas de estudo, festas, peças de teatro e atividades desportivas.</p><p>Algumas estão ligeiramente onduladas, como se tivessem ficado molhadas.</p><button class="primary" onclick="closeModal();mark('photos','As fotografias estavam molhadas e foram colocadas a secar.')">Registar pista</button>`)
+ };
+ (content[id]||(()=>{}))();
+}
+const clueQuestions={
+ footprints:{q:'A professora Helena observa as marcas e diz: «É possível que alguém ___ entrado por aqui.» Qual é a forma correta?',opts:['tenha','tem','teve'],a:0,why:'Depois de «é possível que», usamos o conjuntivo: «tenha entrado».',kind:'conj'},
+ notice:{q:'O aviso diz: «É importante que os alunos ___ a chave até às 16h30.»',opts:['entregam','entreguem','entregaram'],a:1,why:'«É importante que» pede o presente do conjuntivo: entreguem.',kind:'conj'},
+ door:{q:'O funcionário diz uma frase com um erro: «A porta não foi forçada, talvez alguém usou uma chave.» Escolhe a correção.',opts:['Talvez alguém use uma chave.','Talvez alguém usa uma chave.','Talvez alguém usou uma chave.'],a:0,why:'Depois de «talvez», usamos o conjuntivo: «talvez alguém use».',kind:'correct'},
+ shelves:{q:'A diretora pergunta: «O que é que encontraste?» Qual é a resposta mais correta?',opts:['Encontrei um livro que estava fora do lugar.','Encontro um livro que estava fora do lugar amanhã.','Encontrava um livro que está fora do lugar ontem.'],a:0,why:'A pista foi encontrada no passado: «encontrei um livro que estava fora do lugar».',kind:'meaning'},
+ note:{q:'Lê a mensagem: «É melhor que ninguém saiba ainda.» O que significa «saiba»?',opts:['Presente do indicativo de saber','Presente do conjuntivo de saber','Pretérito perfeito de saber'],a:1,why:'«Saiba» é presente do conjuntivo do verbo saber.',kind:'conj'},
+ window:{q:'Tiago diz: «A janela está fechada.» Depois acrescenta: «Não acredito que alguém ___ entrado por aqui.»',opts:['entrou','entra','tenha'],a:2,why:'«Não acredito que» exprime dúvida e pede o conjuntivo: tenha entrado.',kind:'conj'},
+ artroom:{q:'Encontraste a indicação «Sala de artes — sexta-feira». A frase de Tiago está errada: «É possível que a caixa está lá.» Como a corriges?',opts:['É possível que a caixa esteja lá.','É possível que a caixa esteve lá.','É possível que a caixa está lá.'],a:0,why:'«É possível que» pede conjuntivo: esteja.',kind:'correct'},
+ register:{q:'No registo, Marta pediu a chave às 17h10 e devolveu-a às 17h25. Quanto tempo teve a chave?',opts:['15 minutos','25 minutos','Uma hora'],a:0,why:'De 17h10 a 17h25 passam 15 minutos. Esta informação ajuda a perceber a sequência dos acontecimentos.',kind:'meaning'},
+ key:{q:'O funcionário diz: «A professora Marta pediu a chave.» Depois diz: «Espero que ela ___ explicado porquê.»',opts:['tem','tenha','teve'],a:1,why:'Depois de «espero que», usamos o conjuntivo: tenha explicado.',kind:'conj'},
+ box:{q:'Ao encontrar a caixa, dizes: «Ainda bem que a caixa ___ aqui!»',opts:['está','esteja','esteve'],a:1,why:'«Ainda bem que» pode exprimir uma reação/avaliação e aqui pede o conjuntivo: esteja.',kind:'conj'},
+ photos:{q:'Marta explica que as fotografias estavam molhadas. Escolhe a frase correta.',opts:['Era importante que as fotografias secassem.','Era importante que as fotografias secam.','Era importante que as fotografias secaram.'],a:0,why:'Depois de «era importante que», usamos o imperfeito do conjuntivo: secassem.',kind:'correct'}
+};
+function mark(id,text){
+ const already=!!flags[id];flags[id]=true;addClue(text);render();
+ if(!already && clueQuestions[id]) quiz(id);
+ else toast('Pista adicionada ao teu caderno!');
+}
+function quiz(id){
+ const q=clueQuestions[id];let html=`<div class="quiz-kicker">DESAFIO DE DETETIVE · PISTA</div><h2>🧩 Antes de avançares...</h2><p>${q.q}</p><div class="choice-row">${q.opts.map((o,i)=>`<button class="choice" onclick="answerClue('${id}',${i})">${String.fromCharCode(65+i)}. ${o}</button>`).join('')}</div><div id="quizFeedback"></div>`;
+ modal('Desafio da pista','🧩',html);
+}
+function answerClue(id,n){
+ const q=clueQuestions[id],f=$('quizFeedback');
+ if(n===q.a){
+ f.innerHTML=`<div class="rule">✓ Muito bem! ${q.why}</div><button class="primary" onclick="closeModal();toast('Pista e desafio concluídos!')">Continuar a investigação →</button>`;
+ }else{
+ f.innerHTML=`<div class="rule">Ainda não é essa. Lê a frase com atenção e tenta outra vez. Dica: ${q.kind==='conj'?'Repara na expressão que introduz a frase.':'Pensa no sentido da frase e no tempo verbal.'}</div>`;
+ }
+}
+function addClue(t){if(!clues.includes(t)){clues.push(t);$('clueCount').textContent=clues.length}}
+function toast(t){$('toast').textContent=t;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',2300)}
+function modal(title,icon,body){$('modalKicker').textContent='Objeto encontrado';$('modalContent').innerHTML=`<h2>${icon} ${title}</h2>${body}`;$('modal').classList.add('open')}
+function closeModal(){$('modal').classList.remove('open')}
+function lesson(){
+ $('modalKicker').textContent='Uma pausa com a professora Marta';
+ $('modalContent').innerHTML=`<div class="teacher"><div class="face">👩🏽‍🏫</div><div><b>PROFESSORA MARTA</b><p>«Reparaste na frase da diretora: “É importante que descubras o que aconteceu”? Usamos aqui o <b>presente do conjuntivo</b>. Vou explicar!»</p></div></div><h2>O presente do conjuntivo</h2><p>Usamos o presente do conjuntivo para falar de desejos, dúvidas, possibilidades, sentimentos ou coisas que queremos que aconteçam.</p><div class="rule"><b>Repara:</b><br>Quero que tu <b>descubras</b> a verdade. (desejo)<br>É importante que ele <b>fale</b> comigo. (importância)<br>Talvez a caixa <b>esteja</b> na biblioteca. (possibilidade)</div><p><b>Como se forma?</b> Normalmente, começamos pela forma «eu» do presente do indicativo, retiramos o «-o» e acrescentamos estas terminações:</p><div class="grammar-grid"><div class="grammar-col"><strong>Verbos -AR</strong>fale<br>fales<br>fale<br>falemos<br>falem</div><div class="grammar-col"><strong>Verbos -ER</strong>coma<br>comas<br>coma<br>comamos<br>comam</div><div class="grammar-col"><strong>Verbos -IR</strong>parta<br>partas<br>parta<br>partamos<br>partam</div></div><p><b>Alguns verbos irregulares:</b> ser → seja · estar → esteja · ter → tenha · ir → vá · fazer → faça · dizer → diga · saber → saiba.</p><p><b>Expressões frequentes:</b> quero que, espero que, é importante que, é possível que, talvez, tenho medo que.</p><div class="rule"><b>Vamos experimentar?</b><br>«É possível que a professora Marta ______ a chave.»</div><div class="choice-row"><button class="choice" onclick="grammarAnswer(false)">pediu</button><button class="choice" onclick="grammarAnswer(true)">peça</button><button class="choice" onclick="grammarAnswer(false)">pede</button></div><div id="grammarFeedback"></div>`;
+ $('modal').classList.add('open');
+}
+function grammarAnswer(ok){$('grammarFeedback').innerHTML=ok?'<div class="rule">✓ Muito bem! «É possível que» pede o conjuntivo: que ela peça.</div><button class="primary" onclick="closeModal();scene=\'library\';say(\'narrator\',\'Agora já sabes reconhecer o conjuntivo. Vamos continuar a investigação na biblioteca.\');render()">Continuar a história →</button>':'<div class="rule">Ainda não. Depois de «É possível que», usamos o conjuntivo. Qual é a forma do verbo pedir?</div>'}
+function openNotebook(){const list=clues.length?clues.map((x,i)=>`<div class="evidence"><b>Pista ${i+1}.</b> ${x}</div>`).join(''):'<p>Ainda não tens pistas. Explora a escola e clica nos objetos que brilham.</p>';modal('Caderno do detetive','📓',`<div class="evidence-list">${list}</div><div class="modal-actions"><button class="primary" onclick="closeModal()">Voltar à história</button></div>`)}
+function showHelp(){modal('Como jogar','❔',`<p>Explora cada local. Os objetos com círculos dourados são interativos: clica neles para descobrir pistas, ler mensagens e falar com personagens.</p><p>Quando alguém falar contigo, usa o botão «Continuar» ou escolhe uma resposta. Sempre que descobrires uma pista, aparece um desafio de escolha múltipla: pode ser uma pergunta de compreensão, uma frase com um erro para corrigir ou um exercício de gramática.</p><p>As pistas ficam guardadas no teu caderno.</p><p>Não tenhas pressa: lê com atenção e tenta compreender tudo antes de avançar.</p><button class="primary" onclick="closeModal()">Percebi!</button>`)}
+function finish(){
+ scene='reveal';activeSpeaker='narrator';dialogue=['A caixa foi encontrada! Agora, antes de terminares, escreve o teu relatório de detetive. Explica o que aconteceu e usa pelo menos duas expressões com o presente do conjuntivo.'];render();
+ $('hotspots').innerHTML='';
+ $('interaction').innerHTML=`<div class="choice-row"><button class="choice" onclick="showReport()">✍️ Escrever o relatório final</button><button class="choice" onclick="openNotebook()">📓 Rever as pistas</button></div>`;
+}
+function showReport(){modal('Relatório final do detetive','✍️',`<p>Explica em 4–6 frases o que aconteceu à caixa. Utiliza pelo menos duas expressões: «é importante que», «talvez», «é possível que», «quero que».</p><textarea id="report" placeholder="Na sexta-feira, a professora Marta..."></textarea><div class="modal-actions"><button class="primary" onclick="saveReport()">Guardar relatório</button></div><div id="reportResult"></div>`)}
+function saveReport(){const t=$('report').value.trim();if(t.length<25){$('reportResult').innerHTML='<div class="rule">Escreve mais algumas frases para explicares a tua teoria.</div>';return}addClue('Relatório final: '+t);$('reportResult').innerHTML='<div class="rule">Relatório guardado no caderno. Excelente trabalho, detetive!</div><button class="primary" onclick="closeModal();modal(\'Caso encerrado!\',\'🏅\',\'<p>Parabéns! Resolveste o mistério e praticaste o português europeu através de uma investigação.</p><button class=primary onclick=location.reload()>Jogar novamente</button>\')">Terminar</button>'}
+function goTo(s){scene=s;activeSpeaker='narrator';dialogue=['Explora o espaço. Clica nos objetos assinalados para descobrires o que aconteceu.'];lineIndex=0;render()}
+function start(){
+ scene='intro';activeSpeaker='helena';dialogue=['Bom dia! Ainda bem que chegaste. Preciso da tua ajuda.','A caixa das recordações desapareceu da biblioteca. Estava aqui na sexta-feira, mas hoje de manhã já não estava.','Quero que descubras o que aconteceu. Podes ajudar-me?'];lineIndex=0;render();
+}
+function intro(){scene='intro';activeSpeaker='helena';dialogue=['Bom dia! Ainda bem que chegaste. Preciso da tua ajuda.','A caixa das recordações desapareceu da biblioteca. Estava aqui na sexta-feira, mas hoje de manhã já não estava.','Quero que descubras o que aconteceu. Podes ajudar-me?'];lineIndex=0;render()}
+function init(){setBG('exterior');intro();$('continue').style.display='block';}
+init();
+</script>
+</body></html>
